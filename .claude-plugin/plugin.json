@@ -1,0 +1,20 @@
+{
+  "name": "neubrutal",
+  "displayName": "Neubrutal visual language",
+  "version": "0.1.0",
+  "category": "general",
+  "description": "The loud one — playful, raw, memorable. An unapologetic visual language for delivered web apps: saturated primaries on cream with black everywhere, chunky uppercase grotesk type with tight tracking, blocky offset layouts, 3px borders with 4–6px hard offset shadows and zero radius. Applied as a pure CSS/token layer over the app's chosen design system — best for creative studios, youth brands, dev tools, and games.",
+  "author": {
+    "name": "Albitor Ltd",
+    "email": "jamie@albitor.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "visual-language",
+    "neubrutal",
+    "brutalism",
+    "style",
+    "typography",
+    "css-tokens"
+  ]
+}

@@ -1,0 +1,262 @@
+/*
+ * Neubrutal visual language — the concrete CSS/token layer.
+ *
+ * This file ships AFTER the app's design-system stylesheet, so its rules win at
+ * equal specificity. It restyles the SURFACE of the design system's existing
+ * components: it never rebuilds them. The design-system components keep their
+ * structure, semantics, and classes.
+ *
+ * Brand-palette substitution (the only colours you must touch):
+ *   --vs-blue     placeholder primary accent  -> the brand's strongest hue
+ *   --vs-yellow   placeholder secondary       -> the brand's second hue
+ *   --vs-pink     placeholder tertiary/danger -> the brand's third hue
+ * The cream paper and the black stay; the status tones derive from the accent
+ * set. Replace the three accents with the app's saturated palette, held
+ * everywhere.
+ */
+
+@layer visual-language {
+  :root {
+    /* Colour roles — saturated primaries on cream, black everywhere. */
+    --vs-paper: #fff4e0;
+    --vs-surface: #ffffff;
+    --vs-ink: #111111;     /* borders, shadows, header bar */
+    --vs-body: #1a1412;    /* body text */
+
+    /* Accent set — the brand's saturated hues, held everywhere. */
+    --vs-blue: #3a86ff;    /* placeholder — primary accent */
+    --vs-yellow: #ffd23f;  /* placeholder — secondary accent */
+    --vs-pink: #ff5d8f;    /* placeholder — tertiary / danger accent */
+
+    /* Semantic status tones (map onto the accent set). */
+    --vs-success: #28c16b;
+    --vs-warning: #ffb703;
+    --vs-danger: #ff5d8f;
+    --vs-info: #3a86ff;
+
+    /* Zebra fill for table rows. */
+    --vs-zebra: #fff1cf;
+
+    /* Type — chunky grotesk, heavy, uppercase. */
+    --vs-font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    /* Shape & depth — 3px borders, hard offset shadows, zero radius. */
+    --vs-radius: 0;
+    --vs-border-w: 3px;
+    --vs-border-w-med: 2px;
+    --vs-shadow: 5px 5px 0;
+    --vs-shadow-strong: 6px 6px 0;
+    --vs-shadow-med: 4px 4px 0;
+
+    /* Motion — snappy; the shadow flattens on press. */
+    --vs-duration-snap: 60ms;
+    --vs-ease: ease;
+  }
+
+  /* Surface — cream paper, black borders, the grotesk as the app's base. */
+  body {
+    background: var(--vs-paper);
+    color: var(--vs-body);
+    font-family: var(--vs-font-ui);
+  }
+
+  /* Header — a black bar with a yellow hard shadow. */
+  .ds-header {
+    background: var(--vs-ink);
+    color: var(--vs-surface);
+    padding: 12px 16px;
+    border: var(--vs-border-w) solid var(--vs-ink);
+    box-shadow: var(--vs-shadow-strong) var(--vs-yellow);
+    margin-bottom: 48px;
+  }
+  .ds-header__brand {
+    font-size: 18px;
+    text-transform: uppercase;
+    color: var(--vs-yellow);
+  }
+
+  /* Nav — white on black; the current page is a yellow block. */
+  .ds-nav-link {
+    color: var(--vs-surface);
+    font-size: 13px;
+    text-transform: uppercase;
+    padding: 6px 10px;
+  }
+  .ds-nav-link[aria-current] {
+    background: var(--vs-yellow);
+    color: var(--vs-ink);
+  }
+
+  /* Hero — a rotated pink sticker kicker, a highlighted em word. */
+  .hero { position: relative; margin: 0 0 64px; }
+  .hero__kicker {
+    display: inline-block;
+    background: var(--vs-pink);
+    color: var(--vs-surface);
+    border: var(--vs-border-w) solid var(--vs-ink);
+    box-shadow: var(--vs-shadow-med) var(--vs-ink);
+    padding: 6px 12px;
+    font-size: 13px;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+    margin-bottom: 20px;
+  }
+  .hero__title {
+    font-size: clamp(40px, 6vw, 60px);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    max-width: 12ch;
+  }
+  .hero__title em {
+    font-style: normal;
+    color: var(--vs-blue);
+    background: var(--vs-yellow);
+    padding: 0 6px;
+    border: var(--vs-border-w) solid var(--vs-ink);
+    box-shadow: var(--vs-shadow-med) var(--vs-ink);
+    display: inline-block;
+    transform: rotate(1deg);
+  }
+  .hero__sub {
+    max-width: 56ch;
+    font-size: 16px;
+    line-height: 1.55;
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+
+  /* Buttons — thick borders, hard offset shadows, flat on press. */
+  .btn {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 12px 22px;
+    border: var(--vs-border-w) solid var(--vs-ink);
+    border-radius: var(--vs-radius);
+    box-shadow: var(--vs-shadow) var(--vs-ink);
+    transition: transform var(--vs-duration-snap) var(--vs-ease),
+                box-shadow var(--vs-duration-snap) var(--vs-ease);
+  }
+  .btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 1px 1px 0 var(--vs-ink);
+  }
+  .btn--primary { background: var(--vs-blue); color: var(--vs-surface); }
+  .btn--secondary { background: var(--vs-surface); color: var(--vs-ink); }
+  .btn--danger { background: var(--vs-pink); color: var(--vs-surface); }
+  .btn:disabled { box-shadow: none; }
+  .btn--sm {
+    padding: 8px 14px;
+    font-size: 13px;
+    box-shadow: 3px 3px 0 var(--vs-ink);
+  }
+
+  /* Block labels — black sticker blocks. */
+  .block__label {
+    display: inline-block;
+    background: var(--vs-ink);
+    color: var(--vs-surface);
+    padding: 6px 14px;
+    font-size: 13px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  /* Labels — bold uppercase. */
+  .label { font-size: 13px; text-transform: uppercase; font-weight: 700; }
+
+  /* Inputs — white boxes with 3px black borders; focus drops a yellow shadow. */
+  .input, .select {
+    background: var(--vs-surface);
+    border: var(--vs-border-w) solid var(--vs-ink);
+    border-radius: var(--vs-radius);
+    padding: 10px 12px;
+    font-size: 15px;
+  }
+  .input:focus, .select:focus {
+    outline: none;
+    box-shadow: var(--vs-shadow-med) var(--vs-yellow);
+  }
+  .invalid-text { color: var(--vs-pink); font-weight: 700; font-size: 13px; }
+  .choice input { width: 18px; height: 18px; accent-color: var(--vs-blue); }
+
+  /* Tables — a bordered white slab with a yellow header row. */
+  .table {
+    background: var(--vs-surface);
+    border: var(--vs-border-w) solid var(--vs-ink);
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .table caption {
+    text-align: left;
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0 0 8px;
+  }
+  .table th {
+    background: var(--vs-yellow);
+    text-align: left;
+    padding: 12px;
+    border-bottom: var(--vs-border-w) solid var(--vs-ink);
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+  .table td {
+    padding: 12px;
+    border-bottom: var(--vs-border-w-med) solid var(--vs-ink);
+    font-weight: 500;
+  }
+  .table tbody tr:last-child td { border-bottom: 0; }
+  .table tbody tr:nth-child(even) { background: var(--vs-zebra); }
+
+  /* Tags — small bordered blocks with a hard shadow. */
+  .tag {
+    border: var(--vs-border-w-med) solid var(--vs-ink);
+    padding: 3px 10px;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 700;
+    box-shadow: 2px 2px 0 var(--vs-ink);
+  }
+  .tag--green { background: var(--vs-success); color: var(--vs-surface); }
+  .tag--amber { background: var(--vs-warning); color: var(--vs-ink); }
+  .tag--red { background: var(--vs-pink); color: var(--vs-surface); }
+  .tag--blue { background: var(--vs-blue); color: var(--vs-surface); }
+
+  /* Cards — white slabs; the shadow colour carries the personality. */
+  .card {
+    background: var(--vs-surface);
+    border: var(--vs-border-w) solid var(--vs-ink);
+    box-shadow: var(--vs-shadow-strong) var(--vs-pink);
+    padding: 20px;
+  }
+  .card__title { font-size: 18px; text-transform: uppercase; }
+  .card__body { font-weight: 500; font-size: 14px; }
+
+  /* Empty states — a white slab with a blue shadow. */
+  .empty {
+    background: var(--vs-surface);
+    border: var(--vs-border-w) solid var(--vs-ink);
+    box-shadow: var(--vs-shadow-strong) var(--vs-blue);
+    padding: 32px 24px;
+  }
+  .empty__title { font-size: 18px; text-transform: uppercase; }
+  .empty__msg { font-weight: 500; font-size: 14px; }
+
+  /* Notifications — bordered slabs; the shadow colour is the tone. */
+  .notify {
+    background: var(--vs-surface);
+    border: var(--vs-border-w) solid var(--vs-ink);
+    box-shadow: var(--vs-shadow-med) var(--vs-ink);
+    padding: 12px 16px;
+  }
+  .notify--info { box-shadow: var(--vs-shadow-med) var(--vs-blue); }
+  .notify--success { box-shadow: var(--vs-shadow-med) var(--vs-success); }
+  .notify--error { box-shadow: var(--vs-shadow-med) var(--vs-pink); }
+  .notify__title { font-size: 13px; text-transform: uppercase; }
+  .notify__msg { font-weight: 500; font-size: 14px; }
+
+  /* Motion — snappy; only the press flattens the shadow. */
+}
